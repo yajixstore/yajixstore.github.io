@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yajix-store-api-20261204.pages.dev; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yajix-store-api-20261204.pages.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://yajix-store-6473d.firebaseapp.com https://accounts.google.com; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
-  <link rel="stylesheet" href="./styles-v3.css">
-  <script type="module" src="./app-v3.js"></script>
+  <link rel="stylesheet" href="./styles-v4.css">
+  <script type="module" src="./app-v4.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -38,7 +38,7 @@
     <section class="catalog section-wrap" id="mods" aria-labelledby="mods-title">
       <div class="section-heading">
         <div><p class="eyebrow">DOWNLOADS</p><h2 id="mods-title">Mods</h2></div>
-        <div class="catalog-actions"><span id="mod-count" class="count-badge" aria-live="polite">CARREGANDO</span><button id="open-post" class="add-post-button" type="button" aria-label="Entrar para publicar um MOD ou Port" aria-haspopup="dialog" aria-controls="account-dialog"><span aria-hidden="true">+</span></button></div>
+        <div class="catalog-actions"><span id="mod-count" class="count-badge" aria-live="polite">CARREGANDO</span><button id="open-post" class="add-post-button" type="button" aria-label="Abrir login ou sessão da conta" aria-haspopup="dialog" aria-controls="account-dialog"><span aria-hidden="true">+</span></button></div>
       </div>
       <div id="mod-list" class="mod-list" aria-live="polite" aria-busy="true"><p class="loading-card" role="status">Carregando catálogo público…</p></div>
     </section>
@@ -86,41 +86,28 @@
       <div><p class="eyebrow">YAJIX STORE · COMUNIDADE</p><h2 id="account-title">Entrar</h2></div>
       <button id="close-account" class="icon-button" type="button" aria-label="Fechar janela de conta">×</button>
     </div>
-    <p id="account-unavailable" class="service-notice" role="status">Prévia estática: login e cadastro estão indisponíveis até a integração do backend seguro.</p>
+    <p id="account-unavailable" class="service-notice" role="status" aria-live="polite">Faça login com Google ou com uma conta de e-mail já verificada.</p>
+    <p id="account-message" class="account-message" role="status" aria-live="polite" hidden></p>
     <section id="login-screen" class="account-screen" aria-labelledby="account-title">
       <p class="account-lead">Entre para continuar</p>
-      <button class="provider-button" type="button" disabled>Continuar com Google</button>
+      <button id="google-login" class="provider-button" type="button">Continuar com Google</button>
       <div class="form-divider" aria-hidden="true"><span>ou com e-mail</span></div>
-      <form id="login-form-static" autocomplete="off">
-        <label for="login-email-static">E-mail</label><input id="login-email-static" type="email" autocomplete="off" disabled>
-        <label for="login-password-static">Senha</label><input id="login-password-static" type="password" autocomplete="new-password" disabled>
-        <button class="primary-button" type="submit" disabled>Entrar</button>
+      <form id="login-form-static" autocomplete="on">
+        <label for="login-email-static">E-mail</label><input id="login-email-static" name="email" type="email" autocomplete="username" inputmode="email" required maxlength="254">
+        <label for="login-password-static">Senha</label><input id="login-password-static" name="password" type="password" autocomplete="current-password" required maxlength="256">
+        <button id="email-login" class="primary-button" type="submit">Entrar</button>
       </form>
-      <p class="account-switch">Não tem conta? <button id="open-register" class="text-action" type="button">Registre uma agora!</button></p>
+      <p id="register-note" class="screen-copy">Cadastro novo indisponível: a etapa do código de seis dígitos ainda não foi implementada. Esta tela não cria contas.</p>
     </section>
-    <section id="register-screen" class="account-screen" aria-labelledby="register-title" hidden>
-      <button class="back-action" data-go="login" type="button" aria-label="Voltar para entrar">← <span>Entrar</span></button>
-      <h3 id="register-title">Criar conta</h3>
-      <p class="screen-copy">Escolha como gostaria de se cadastrar.</p>
-      <button class="provider-button" type="button" disabled>Continuar com Google</button>
-      <div class="form-divider" aria-hidden="true"><span>ou com e-mail</span></div>
-      <form id="register-form-static" autocomplete="off">
-        <label for="register-email-static">E-mail</label><input id="register-email-static" type="email" autocomplete="off" disabled>
-        <label for="register-password-static">Senha</label><input id="register-password-static" type="password" autocomplete="new-password" disabled>
-        <button class="primary-button" type="submit" disabled>Continuar com e-mail</button>
-      </form>
-      <p class="screen-copy">O cadastro e a verificação por e-mail só poderão ser ativados com um serviço seguro configurado.</p>
-      <button class="preview-code-action" data-go="code" type="button">Pré-visualizar etapa do código</button>
+    <section id="profile-needed-screen" class="account-screen" aria-labelledby="profile-needed-title" hidden>
+      <h3 id="profile-needed-title">Perfil ainda não criado</h3>
+      <p class="screen-copy">Sua identidade foi autenticada, mas não existe um perfil Yajix Store vinculado. A criação do perfil depende do cadastro com código de seis dígitos, que ainda não está disponível. Nenhum perfil ou conta da loja foi criado.</p>
+      <button class="back-action" id="return-to-login" type="button">Voltar ao login</button>
     </section>
-    <section id="code-screen" class="account-screen" aria-labelledby="code-title" hidden>
-      <button class="back-action" data-go="register" type="button" aria-label="Voltar para cadastro">← <span>Cadastro</span></button>
-      <h3 id="code-title">Verifique seu e-mail</h3>
-      <p class="screen-copy">Digite o código de 6 dígitos enviado para seu e-mail.</p>
-      <div class="code-inputs" role="group" aria-label="Código de verificação de seis dígitos">
-        <input aria-label="Dígito 1" inputmode="numeric" maxlength="1" disabled><input aria-label="Dígito 2" inputmode="numeric" maxlength="1" disabled><input aria-label="Dígito 3" inputmode="numeric" maxlength="1" disabled><input aria-label="Dígito 4" inputmode="numeric" maxlength="1" disabled><input aria-label="Dígito 5" inputmode="numeric" maxlength="1" disabled><input aria-label="Dígito 6" inputmode="numeric" maxlength="1" disabled>
-      </div>
-      <button class="primary-button" type="button" disabled>Verificar código</button>
-      <p class="screen-copy">Nenhum código será enviado nesta prévia.</p>
+    <section id="signed-in-screen" class="account-screen" hidden>
+      <p class="account-lead">Sessão ativa</p>
+      <p id="signed-in-user" class="signed-in-user"></p>
+      <button id="logout-button" class="primary-button" type="button">Sair</button>
     </section>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
