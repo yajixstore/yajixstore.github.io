@@ -1,13 +1,12 @@
+import { loadCatalog, loadProfiles } from './catalog.js';
+
 const $ = (selector) => document.querySelector(selector);
 
-// GitHub Pages serves static files only. Never collect credentials or fake a session.
-const unavailable = 'Indisponível nesta cópia estática: conecte o backend seguro para usar este recurso.';
+// The public catalog is read-only. Account and admin controls remain fail-closed.
+const unavailable = 'Indisponível nesta cópia estática: autenticação e administração não estão habilitadas.';
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
-const count = $('#mod-count');
-if (count) count.textContent = 'OFFLINE';
 
-// Fail closed, including if markup is later changed: no credentials can be entered here.
 for (const form of document.querySelectorAll('form')) {
   for (const control of form.querySelectorAll('input, textarea, select, button')) control.disabled = true;
   form.addEventListener('submit', (event) => event.preventDefault());
@@ -54,7 +53,6 @@ $('#open-post')?.addEventListener('click', () => {
     if (typeof accountDialog.showModal === 'function') accountDialog.showModal();
     else accountDialog.setAttribute('open', '');
   }
-  // Focus the dialog's first actionable item after opening, where supported.
   $('#open-register')?.focus();
 });
 $('#open-register')?.addEventListener('click', () => showAccountScreen('register'));
@@ -68,3 +66,10 @@ $('#close-account')?.addEventListener('click', () => {
 accountDialog?.addEventListener('click', (event) => {
   if (event.target === accountDialog) accountDialog.close?.();
 });
+
+const catalogList = $('#mod-list');
+if (catalogList) {
+  void loadCatalog({ listElement: catalogList, countElement: $('#mod-count'), statusElement: $('#catalog-status') });
+}
+const profileList = $('#profile-list');
+if (profileList) void loadProfiles({ listElement: profileList });

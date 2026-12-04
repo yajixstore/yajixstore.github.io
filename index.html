@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yajix-store-api-20261204.pages.dev; form-action 'none'; base-uri 'self'; object-src 'none'">
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
   <link rel="stylesheet" href="./styles-v3.css">
-  <script src="./app-v3.js" defer></script>
+  <script type="module" src="./app-v3.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -32,15 +32,15 @@
         <a class="hero-cta" href="#mods">VER PRÉVIA <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-logo-wrap" aria-hidden="true"><img src="./yajix-logo.png" alt="" width="160" height="160"></div>
-      <div class="offline-note" role="status"><span class="offline-mark" aria-hidden="true"></span> Prévia estática · backend offline</div>
+      <div id="catalog-status" class="offline-note" role="status" aria-live="polite"><span class="offline-mark" aria-hidden="true"></span> Carregando catálogo…</div>
     </section>
 
     <section class="catalog section-wrap" id="mods" aria-labelledby="mods-title">
       <div class="section-heading">
         <div><p class="eyebrow">DOWNLOADS</p><h2 id="mods-title">Mods</h2></div>
-        <div class="catalog-actions"><span id="mod-count" class="count-badge">OFFLINE</span><button id="open-post" class="add-post-button" type="button" aria-label="Entrar para publicar um MOD ou Port" aria-haspopup="dialog" aria-controls="account-dialog"><span aria-hidden="true">+</span></button></div>
+        <div class="catalog-actions"><span id="mod-count" class="count-badge" aria-live="polite">CARREGANDO</span><button id="open-post" class="add-post-button" type="button" aria-label="Entrar para publicar um MOD ou Port" aria-haspopup="dialog" aria-controls="account-dialog"><span aria-hidden="true">+</span></button></div>
       </div>
-      <div id="mod-list" class="mod-list" aria-live="polite"><div class="empty-card">Catálogo indisponível sem backend.</div></div>
+      <div id="mod-list" class="mod-list" aria-live="polite" aria-busy="true"><p class="loading-card" role="status">Carregando catálogo público…</p></div>
     </section>
 
     <section class="profile section-wrap" aria-labelledby="profile-title">
@@ -56,9 +56,10 @@
 
     <section class="community section-wrap" id="community" aria-labelledby="community-title">
       <div class="community-card">
-        <div><p class="eyebrow">COMUNIDADE</p><h2 id="community-title">Indisponível no momento</h2></div>
-        <p>Perfis e contas dependem do backend seguro.</p>
+        <div><p class="eyebrow">COMUNIDADE</p><h2 id="community-title">Perfis públicos</h2></div>
+        <p>Perfis públicos da comunidade.</p>
       </div>
+      <div id="profile-list" class="profile-list" aria-live="polite" aria-busy="true"><p class="loading-card" role="status">Carregando perfis públicos…</p></div>
       <div class="legacy-controls" hidden aria-hidden="true">
         <form id="register-form"><input disabled id="reg-email" type="email"><input disabled id="reg-password" type="password"><button disabled type="submit">Criar conta</button><p id="register-message"></p></form>
         <form id="user-login-form"><input disabled id="user-email" type="email"><input disabled id="user-password" type="password"><button disabled type="submit">Entrar</button><p id="user-login-message"></p></form>
@@ -68,14 +69,14 @@
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span> YAJIX STORE</span><span>PRÉVIA ESTÁTICA</span></footer>
+  <footer><span>© <span id="year"></span> YAJIX STORE</span><span>CATÁLOGO PÚBLICO · API</span></footer>
 
   <dialog id="admin-dialog" class="admin-dialog" aria-labelledby="admin-title">
     <div class="dialog-top">
       <div><p class="eyebrow">YAJIX STORE</p><h2 id="admin-title">Área admin</h2></div>
       <button id="close-admin" class="icon-button" type="button" aria-label="Fechar" autofocus>×</button>
     </div>
-    <p class="dialog-intro">Painel indisponível enquanto o backend estiver offline.</p>
+    <p class="dialog-intro">O catálogo público está conectado. O painel administrativo permanece indisponível nesta cópia estática.</p>
     <div class="legacy-controls" hidden aria-hidden="true">
       <form id="login-form"><input disabled id="username" value="Yajix"><input disabled id="password" type="password"><button disabled type="submit">Entrar</button><p id="login-message-dialog"></p></form>
     </div>

@@ -202,3 +202,15 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 21px
 
 .preview-code-action { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 2px; padding: 8px 12px; border: 1px solid #555; background: #171717; color: #ddd; font: inherit; font-size: 12px; cursor: pointer; }
 .preview-code-action:hover { border-color: #aaa; background: #202020; }
+.mod-category { color: #d0d0d0 !important; font-size: 10px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.download-unavailable { color: #aaa !important; font-size: 12px !important; }
+.error-card p { margin-top: 0; line-height: 1.55; }
+.retry-button { min-height: 44px; padding: 9px 14px; border: 1px solid #777; background: #eee; color: #111; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
+.retry-button:hover { background: #fff; }
+.retry-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.profile-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.public-profile-card { min-width: 0; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface); }
+.public-profile-card h3 { margin: 0; overflow-wrap: anywhere; font-size: 15px; }
+.public-profile-card p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+.profile-list > .empty-card, .profile-list > .error-card { grid-column: 1 / -1; }
+@media (max-width: 650px) { .profile-list { grid-template-columns: 1fr; } }
