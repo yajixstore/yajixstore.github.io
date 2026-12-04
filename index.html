@@ -7,13 +7,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./styles-v2.css">
+  <script src="./app-v2.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="Yajix Store — início">
-      <img src="./yajix-logo.png" alt="" class="brand-logo">
+      <img src="./yajix-logo.png" alt="" class="brand-logo" width="34" height="34">
       <span>YAJIX <span class="brand-soft">STORE</span></span>
     </a>
     <nav class="top-nav" aria-label="Navegação principal">
@@ -31,7 +31,7 @@
         <p class="hero-copy">MODs e Ports a um único clique de distância</p>
         <a class="hero-cta" href="#mods">VER PRÉVIA <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-logo-wrap" aria-hidden="true"><img src="./yajix-logo.png" alt=""></div>
+      <div class="hero-logo-wrap" aria-hidden="true"><img src="./yajix-logo.png" alt="" width="160" height="160"></div>
       <div class="offline-note" role="status"><span class="offline-mark" aria-hidden="true"></span> Prévia estática · backend offline</div>
     </section>
 
@@ -45,9 +45,9 @@
 
     <section class="profile section-wrap" aria-labelledby="profile-title">
       <article class="profile-card">
-        <img class="avatar" src="./yajix-logo.png" alt="Logo de Yajix">
+        <img class="avatar" src="./yajix-logo.png" alt="Logo de Yajix" width="54" height="54">
         <div class="profile-info">
-          <p class="eyebrow">CRIADOR</p>
+          <p class="eyebrow">CRIADOR · ADMINISTRADOR</p>
           <h2 id="profile-title">Yajix <span id="creator-verified" class="verified" title="Yajix verificado" aria-label="Yajix verificado">✓</span></h2>
           <p class="role">Yajix Store <span class="profile-divider">·</span> <span class="offline-label">perfil offline</span></p>
         </div>
@@ -73,7 +73,7 @@
   <dialog id="admin-dialog" class="admin-dialog" aria-labelledby="admin-title">
     <div class="dialog-top">
       <div><p class="eyebrow">YAJIX STORE</p><h2 id="admin-title">Área admin</h2></div>
-      <button id="close-admin" class="icon-button" type="button" aria-label="Fechar">×</button>
+      <button id="close-admin" class="icon-button" type="button" aria-label="Fechar" autofocus>×</button>
     </div>
     <p class="dialog-intro">Painel indisponível enquanto o backend estiver offline.</p>
     <div class="legacy-controls" hidden aria-hidden="true">
