@@ -7,8 +7,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yajix-store-api-20261204.pages.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://yajix-store-6473d.firebaseapp.com https://accounts.google.com; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
-  <link rel="stylesheet" href="./styles-v4.css">
-  <script type="module" src="./app-v4.js"></script>
+  <link rel="stylesheet" href="./styles-v5.css">
+  <script type="module" src="./app-v5.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -86,7 +86,7 @@
       <div><p class="eyebrow">YAJIX STORE · COMUNIDADE</p><h2 id="account-title">Entrar</h2></div>
       <button id="close-account" class="icon-button" type="button" aria-label="Fechar janela de conta">×</button>
     </div>
-    <p id="account-unavailable" class="service-notice" role="status" aria-live="polite">Faça login com Google ou com uma conta de e-mail já verificada.</p>
+    <p id="account-unavailable" class="service-notice" role="status" aria-live="polite">Entre com Google. No primeiro acesso, escolha um nome de usuário para criar seu perfil. E-mail e senha funcionam para contas já existentes.</p>
     <p id="account-message" class="account-message" role="status" aria-live="polite" hidden></p>
     <section id="login-screen" class="account-screen" aria-labelledby="account-title">
       <p class="account-lead">Entre para continuar</p>
@@ -97,12 +97,19 @@
         <label for="login-password-static">Senha</label><input id="login-password-static" name="password" type="password" autocomplete="current-password" required maxlength="256">
         <button id="email-login" class="primary-button" type="submit">Entrar</button>
       </form>
-      <p id="register-note" class="screen-copy">Cadastro novo indisponível: a etapa do código de seis dígitos ainda não foi implementada. Esta tela não cria contas.</p>
+      <p id="register-note" class="screen-copy">Não há cadastro por e-mail/senha nesta loja. Para uma conta nova, use Google; e-mail e senha são apenas para entrar em uma conta já existente.</p>
     </section>
     <section id="profile-needed-screen" class="account-screen" aria-labelledby="profile-needed-title" hidden>
-      <h3 id="profile-needed-title">Perfil ainda não criado</h3>
-      <p class="screen-copy">Sua identidade foi autenticada, mas não existe um perfil Yajix Store vinculado. A criação do perfil depende do cadastro com código de seis dígitos, que ainda não está disponível. Nenhum perfil ou conta da loja foi criado.</p>
-      <button class="back-action" id="return-to-login" type="button">Voltar ao login</button>
+      <h3 id="profile-needed-title">Conclua seu perfil</h3>
+      <p class="screen-copy">Seu e-mail Google foi verificado. Escolha um nome de usuário para criar o perfil da loja.</p>
+      <p class="screen-copy">Conta Google: <strong id="profile-email"></strong></p>
+      <form id="complete-profile-form" autocomplete="on">
+        <label for="profile-username">Nome de usuário</label>
+        <input id="profile-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" aria-describedby="profile-username-help" required>
+        <small id="profile-username-help" class="screen-copy">3–24 caracteres: letras sem acento, números ou _. O nome precisa estar disponível.</small>
+        <button id="complete-profile-submit" class="primary-button" type="submit">Concluir perfil</button>
+      </form>
+      <button class="back-action" id="return-to-login" type="button">Cancelar e voltar ao login</button>
     </section>
     <section id="signed-in-screen" class="account-screen" hidden>
       <p class="account-lead">Sessão ativa</p>
