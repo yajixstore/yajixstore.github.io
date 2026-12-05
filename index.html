@@ -8,7 +8,8 @@
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
   <link rel="stylesheet" href="./styles-v5.css">
-  <script type="module" src="./app-v6.js"></script>
+  <link rel="stylesheet" href="./yajix-ui.css?v=1">
+  <script type="module" src="./app-v6.js?v=7"></script>
 </head>
 <body>
   <header class="topbar">
@@ -68,6 +69,98 @@
       </div>
     </section>
   </main>
+
+  <!-- Yajix Store UI fragment: insira antes de </body>; CSS em arquivo separado. -->
+  <nav class="ys-ui-dock" aria-label="Navegação inferior da Yajix Store">
+    <a class="ys-ui-dock-link" href="#mods" aria-label="Ir para a loja" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 12 3l8.5 6.5v10a1 1 0 0 1-1 1h-5.2v-6.2H9.7v6.2H4.5a1 1 0 0 1-1-1z"/></svg>
+      <span>Loja</span>
+    </a>
+    <button class="ys-ui-create" type="button" data-action="open-post" aria-label="Publicar; recurso ainda indisponível">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <a class="ys-ui-dock-link" href="#ys-ui-profile" aria-label="Ir para o perfil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 20c.5-4.1 3.2-6.3 7.2-6.3s6.7 2.2 7.2 6.3"/></svg>
+      <span>Perfil</span>
+    </a>
+  </nav>
+  
+  <section class="ys-ui-profile" id="ys-ui-profile" aria-labelledby="ys-ui-profile-title" tabindex="-1">
+    <div class="ys-ui-profile-shell">
+      <header class="ys-ui-profile-head">
+        <div>
+          <p class="ys-ui-kicker"><span class="ys-ui-kicker-mark" aria-hidden="true"></span> SUA ÁREA</p>
+          <h2 id="ys-ui-profile-title">Perfil</h2>
+        </div>
+        <span class="ys-ui-session-state" data-profile-state="session">Entre para acessar</span>
+      </header>
+  
+      <article class="ys-ui-identity" aria-label="Dados do perfil">
+        <div class="ys-ui-avatar" data-profile-field="avatar" role="img" aria-label="Foto de perfil indisponível nesta versão">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="23" r="11"/><path d="M11 57c1.8-13 9.5-19.5 21-19.5S51.2 44 53 57"/></svg>
+          <span class="ys-ui-avatar-glint" aria-hidden="true"></span>
+        </div>
+        <div class="ys-ui-identity-copy">
+          <p class="ys-ui-identity-label">NOME DE USUÁRIO</p>
+          <h3 class="ys-ui-username" data-profile-field="username">Entre para ver seu perfil</h3>
+          <p class="ys-ui-profile-note" data-profile-field="note">Faça login para carregar os dados da sua conta.</p>
+        </div>
+        <span class="ys-ui-profile-mark" aria-hidden="true">YS</span>
+      </article>
+  
+      <div class="ys-ui-stats" aria-label="Resumo do perfil">
+        <div class="ys-ui-stat"><span class="ys-ui-stat-value" data-profile-field="followers">—</span><span class="ys-ui-stat-label">Seguidores</span></div>
+        <div class="ys-ui-stat"><span class="ys-ui-stat-value" data-profile-field="following">—</span><span class="ys-ui-stat-label">Seguindo</span></div>
+        <div class="ys-ui-stat"><span class="ys-ui-stat-value">—</span><span class="ys-ui-stat-label">Publicações*</span></div>
+      </div>
+  
+      <p id="ys-ui-status" class="ys-ui-hint" role="status" aria-live="polite">Entre para carregar seu perfil da API. Publicações e fotos ainda não são suportadas.</p>
+  
+      <section class="ys-ui-content-card" aria-labelledby="ys-ui-published-title">
+        <div class="ys-ui-card-title-row">
+          <div><p class="ys-ui-kicker">SUA BIBLIOTECA</p><h3 id="ys-ui-published-title">Publicações</h3></div>
+          <span class="ys-ui-card-orbit" aria-hidden="true">✳</span>
+        </div>
+        <div class="ys-ui-empty-slot" data-profile-list="publications" aria-live="polite">
+          <span class="ys-ui-empty-symbol" aria-hidden="true">＋</span>
+          <p>A API atual não associa publicações à conta. Esta área não cria nem inventa posts.</p>
+        </div>
+      </section>
+  
+      <details class="ys-ui-settings" open>
+        <summary>
+          <span><span class="ys-ui-kicker">CONTA</span><strong>Configurações</strong></span>
+          <svg class="ys-ui-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+        </summary>
+        <div class="ys-ui-settings-body">
+          <section class="ys-ui-setting" aria-labelledby="ys-ui-privacy-title">
+            <div class="ys-ui-setting-copy">
+              <h3 id="ys-ui-privacy-title">Privacidade do perfil</h3>
+              <p>Foto e privacidade só poderão ser alteradas quando a API oferecer suporte. Nenhuma alteração é simulada nesta interface.</p>
+            </div>
+            <div class="ys-ui-hint">Foto de perfil: indisponível — a API atual não oferece upload de imagens.</div>
+            <fieldset class="ys-ui-visibility" aria-describedby="ys-ui-privacy-help">
+              <legend class="ys-ui-sr-only">Visibilidade do perfil</legend>
+              <label><input type="radio" name="ys-ui-visibility" value="public" data-action="set-profile-visibility" disabled><span class="ys-ui-radio-dot" aria-hidden="true"></span><span><strong>Público</strong><small>Visível para a comunidade</small></span></label>
+              <label><input type="radio" name="ys-ui-visibility" value="private" data-action="set-profile-visibility" disabled><span class="ys-ui-radio-dot" aria-hidden="true"></span><span><strong>Privado</strong><small>Visível somente para você</small></span></label>
+            </fieldset>
+            <p id="ys-ui-privacy-help" class="ys-ui-hint">Privacidade indisponível: a API publicada não oferece preferência de visibilidade.</p>
+          </section>
+  
+          <div class="ys-ui-policy-row">
+            <span><strong>Política e privacidade</strong><small>Leia como os dados da conta são tratados.</small></span>
+            <button type="button" class="ys-ui-policy-action" data-action="open-privacy-policy" disabled aria-label="Política de privacidade; link ainda não configurado">Abrir <span aria-hidden="true">↗</span></button>
+          </div>
+  
+          <div class="ys-ui-logout-row">
+            <div><strong>Sair da conta</strong><small>Encerra a sessão neste dispositivo.</small></div>
+            <button id="ys-ui-logout" type="button" class="ys-ui-logout" data-action="logout" disabled>Sair <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </details>
+      <p class="ys-ui-footnote">YAJIX STORE <span aria-hidden="true">·</span> PERFIL <span aria-hidden="true">·</span> *PUBLICAÇÕES NÃO DISPONÍVEIS</p>
+    </div>
+  </section>
 
   <footer><span>© <span id="year"></span> YAJIX STORE</span><span>CATÁLOGO PÚBLICO · API</span></footer>
 

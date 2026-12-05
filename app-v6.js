@@ -41,9 +41,46 @@ function clearMessage() {
   accountMessage.hidden = true;
   delete accountMessage.dataset.kind;
 }
+
+function displayProfile(user) {
+  const username = typeof user?.username === 'string' && user.username.trim() ? user.username.trim() : '';
+  const followers = Number(user?.followers);
+  const following = Number(user?.following);
+  const validCount = (value) => Number.isFinite(value) && value >= 0 ? String(Math.floor(value)) : '—';
+  const name = document.querySelector('[data-profile-field="username"]');
+  const state = document.querySelector('[data-profile-state="session"]');
+  const note = document.querySelector('[data-profile-field="note"]');
+  const avatar = document.querySelector('[data-profile-field="avatar"]');
+  const logout = $('#ys-ui-logout');
+  if (name) name.textContent = username || 'Entre para ver seu perfil';
+  if (state) state.textContent = username ? 'Sessão ativa' : 'Entre para acessar';
+  if (note) note.textContent = username ? 'Nome e contagem de seguidores carregados da sessão da API.' : 'Faça login para carregar os dados da sua conta.';
+  const followerCount = document.querySelector('[data-profile-field="followers"]');
+  const followingCount = document.querySelector('[data-profile-field="following"]');
+  if (followerCount) followerCount.textContent = username ? validCount(followers) : '—';
+  if (followingCount) followingCount.textContent = username ? validCount(following) : '—';
+  if (avatar) avatar.setAttribute('aria-label', 'Foto de perfil indisponível: a API publicada ainda não oferece suporte a fotos.');
+  if (logout) logout.disabled = !username || busy;
+  const status = $('#ys-ui-status');
+  if (status && !username) status.textContent = 'Entre para carregar seu perfil da API. Publicações, fotos e privacidade ainda não são suportadas.';
+  else if (status && username) status.textContent = 'Dados básicos e seguidores carregados da sessão da API. Publicações, fotos e privacidade não são oferecidas pela API publicada.';
+}
+function profileStatus(message) {
+  const status = $('#ys-ui-status');
+  if (status) status.textContent = message;
+}
+function openAccount() {
+  if (!accountDialog) return;
+  showScreen(currentUser ? 'signedIn' : 'login');
+  if (!accountDialog.open) {
+    if (typeof accountDialog.showModal === 'function') accountDialog.showModal();
+    else accountDialog.setAttribute('open', '');
+  }
+  if (!currentUser) $('#login-email-static')?.focus();
+}
 function setBusy(value) {
   busy = value;
-  for (const control of [$('#google-login'), $('#email-login'), $('#logout-button'), $('#complete-profile-submit'), ...($('#login-form-static')?.querySelectorAll('input') || []), ...($('#complete-profile-form')?.querySelectorAll('input') || [])]) {
+  for (const control of [$('#google-login'), $('#email-login'), $('#logout-button'), $('#ys-ui-logout'), $('#complete-profile-submit'), ...($('#login-form-static')?.querySelectorAll('input') || []), ...($('#complete-profile-form')?.querySelectorAll('input') || [])]) {
     if (control) control.disabled = value || (control === googleLoginButton && !firebaseWarmupDone);
   }
   accountDialog?.setAttribute('aria-busy', String(value));
@@ -166,6 +203,7 @@ async function establishBackendSession(user, myOperation, allowProfileCreation =
   }
   csrfToken = confirmed.csrfToken;
   currentUser = confirmed.user;
+  displayProfile(currentUser);
   const username = typeof confirmed.user.username === 'string' ? confirmed.user.username : 'Conta conectada';
   $('#signed-in-user').textContent = username;
   showScreen('signedIn');
@@ -196,6 +234,7 @@ async function adoptCompletedSession(result, myOperation, expectedCsrf, expected
   if (!confirmed.authenticated || !confirmed.csrfToken || confirmed.csrfToken !== (expectedCsrf || result.csrfToken) || !confirmed.user || (expectedUsername && confirmed.user.username !== expectedUsername)) throw new Error('COOKIE_BLOCKED');
   csrfToken = confirmed.csrfToken;
   currentUser = confirmed.user;
+  displayProfile(currentUser);
   pendingProfileUser = null;
   const username = typeof confirmed.user.username === 'string' ? confirmed.user.username : 'Conta conectada';
   $('#signed-in-user').textContent = username;
@@ -318,6 +357,7 @@ $('#logout-button')?.addEventListener('click', async () => {
     await readResponse(response);
     csrfToken = '';
     currentUser = null;
+    displayProfile(null);
     showScreen('login');
     if (mine === operationId) showMessage('Você saiu da sua conta.', false);
     if (firebaseBundlePromise) void firebaseBundlePromise.then(({ auth, authSdk }) => authSdk.signOut(auth)).catch(() => {});
@@ -325,6 +365,7 @@ $('#logout-button')?.addEventListener('click', async () => {
     if (error?.status === 401) {
       csrfToken = '';
       currentUser = null;
+      displayProfile(null);
       showScreen('login');
       if (mine === operationId) showMessage('Sua sessão expirou. Entre novamente.');
     } else if (mine === operationId) showMessage(firebaseErrorMessage(error));
@@ -346,15 +387,18 @@ adminLink?.addEventListener('click', (event) => {
 });
 $('#close-admin')?.addEventListener('click', () => adminDialog?.close?.());
 adminDialog?.addEventListener('click', (event) => { if (event.target === adminDialog) adminDialog.close?.(); });
-$('#open-post')?.addEventListener('click', () => {
-  if (!accountDialog) return;
-  showScreen(currentUser ? 'signedIn' : 'login');
-  if (!accountDialog.open) {
-    if (typeof accountDialog.showModal === 'function') accountDialog.showModal();
-    else accountDialog.setAttribute('open', '');
-  }
-  if (!currentUser) $('#login-email-static')?.focus();
+$('#open-post')?.addEventListener('click', openAccount);
+document.querySelector('[data-action="open-post"]')?.addEventListener('click', () => {
+  profileStatus('Publicações indisponíveis: a API publicada ainda não oferece criação de posts. Nenhuma publicação foi enviada.');
 });
+document.querySelector('.ys-ui-dock-link[href="#ys-ui-profile"]')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  if (!currentUser) { openAccount(); return; }
+  displayProfile(currentUser);
+  $('#ys-ui-profile')?.scrollIntoView({ behavior:'smooth', block:'start' });
+  $('#ys-ui-profile')?.focus({ preventScroll:true });
+});
+$('#ys-ui-logout')?.addEventListener('click', () => $('#logout-button')?.click());
 $('#close-account')?.addEventListener('click', () => accountDialog?.close?.());
 accountDialog?.addEventListener('click', (event) => { if (event.target === accountDialog) accountDialog.close?.(); });
 accountDialog?.addEventListener('close', () => {
@@ -371,13 +415,15 @@ async function restoreSession() {
     const response = await fetchTimed(`${API}/api/auth/me`, { method:'GET', mode:'cors', credentials:'include', cache:'no-store', headers:{ accept:'application/json' } });
     if (!response.ok || mine !== operationId) return;
     const result = await response.json();
-    if (!result.authenticated || !result.csrfToken || !result.user) return;
+    if (!result.authenticated || !result.csrfToken || !result.user) { displayProfile(null); return; }
     csrfToken = result.csrfToken;
     currentUser = result.user;
+    displayProfile(currentUser);
     $('#signed-in-user').textContent = typeof result.user.username === 'string' ? result.user.username : 'Conta conectada';
     if (accountDialog?.open) showScreen('signedIn');
-  } catch { /* Login continues to work if session restoration is unavailable. */ }
+  } catch { displayProfile(null); /* Login continues to work if session restoration is unavailable. */ }
 }
+displayProfile(null);
 void restoreSession();
 
 // Warm Firebase before the click so Google popup creation still has a user gesture.
