@@ -8,8 +8,8 @@
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
   <link rel="stylesheet" href="./styles-v5.css">
-  <link rel="stylesheet" href="./yajix-ui-v3.css">
-  <script type="module" src="./app-v8.js"></script>
+  <link rel="stylesheet" href="./yajix-ui-v4.css">
+  <script type="module" src="./app-v9.js"></script>
 </head>
 <body>
   <header class="topbar" id="store-header">
@@ -76,12 +76,17 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5 12 3l8.5 6.5v10a1 1 0 0 1-1 1h-5.2v-6.2H9.7v6.2H4.5a1 1 0 0 1-1-1z"/></svg>
       <span>Loja</span>
     </a>
-    <button class="ys-ui-create" type="button" data-action="open-post" aria-label="Abrir login ou sessão da conta" aria-haspopup="dialog" aria-controls="account-dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-    </button>
     <a class="ys-ui-dock-link" href="#ys-ui-profile" aria-label="Ir para o perfil">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 20c.5-4.1 3.2-6.3 7.2-6.3s6.7 2.2 7.2 6.3"/></svg>
       <span>Perfil</span>
+    </a>
+    <button class="ys-ui-create" type="button" data-action="open-post" aria-label="Abrir login ou sessão da conta" aria-haspopup="dialog" aria-controls="account-dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <a class="ys-ui-dock-link ys-ui-gear" href="#ys-ui-settings" aria-label="Abrir configurações">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5h2l.5 2.3 1.6.7 2-1.3 1.5 1.5-1.3 2 .7 1.6 2.3.5v2.2l-2.3.5-.7 1.6 1.3 2-1.5 1.5-2-1.3-1.6.7-.5 2.3h-2.2l-.5-2.3-1.6-.7-2 1.3-1.5-1.5 1.3-2-.7-1.6-2.3-.5V9.8l2.3-.5.7-1.6-1.3-2 1.5-1.5 2 1.3 1.6-.7.5-2.3z" transform="translate(0 1)"/></svg>
+      <span>Config.</span>
     </a>
   </nav>
   
@@ -127,6 +132,12 @@
         </div>
       </section>
   
+      <p class="ys-ui-footnote">YAJIX STORE <span aria-hidden="true">·</span> PERFIL <span aria-hidden="true">·</span> *PUBLICAÇÕES NÃO DISPONÍVEIS</p>
+    </div>
+  </section>
+
+  <section class="ys-ui-profile ys-ui-settings-screen" id="ys-ui-settings" aria-label="Configurações" tabindex="-1" hidden>
+    <div class="ys-ui-profile-shell">
       <details class="ys-ui-settings" open>
         <summary>
           <span><span class="ys-ui-kicker">CONTA</span><strong>Configurações</strong></span>
@@ -152,13 +163,13 @@
             <button type="button" class="ys-ui-policy-action" data-action="open-privacy-policy" disabled aria-label="Política de privacidade; link ainda não configurado">Abrir <span aria-hidden="true">↗</span></button>
           </div>
   
-          <div class="ys-ui-logout-row">
+          <div class="ys-ui-logout-row" id="ys-ui-logout-row" hidden>
             <div><strong>Sair da conta</strong><small>Encerra a sessão neste dispositivo.</small></div>
             <button id="ys-ui-logout" type="button" class="ys-ui-logout" data-action="logout" disabled>Sair <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </details>
-      <p class="ys-ui-footnote">YAJIX STORE <span aria-hidden="true">·</span> PERFIL <span aria-hidden="true">·</span> *PUBLICAÇÕES NÃO DISPONÍVEIS</p>
+      <p class="ys-ui-footnote">YAJIX STORE <span aria-hidden="true">·</span> CONFIGURAÇÕES</p>
     </div>
   </section>
 
