@@ -8,8 +8,8 @@
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
   <link rel="stylesheet" href="./styles-v5.css">
-  <link rel="stylesheet" href="./yajix-ui-v5.css">
-  <script type="module" src="./app-v9.js"></script>
+  <link rel="stylesheet" href="./yajix-ui-v6.css">
+  <script type="module" src="./app-v10.js"></script>
 </head>
 <body>
   <header class="topbar" id="store-header">
@@ -166,6 +166,10 @@
             <div><strong>Sair da conta</strong><small>Encerra a sessão neste dispositivo.</small></div>
             <button id="ys-ui-logout" type="button" class="ys-ui-logout" data-action="logout" disabled>Sair <span aria-hidden="true">→</span></button>
           </div>
+          <div class="ys-ui-delete-row">
+            <div><strong>Excluir conta</strong><small>Exclusão e cancelamento ainda indisponíveis.</small></div>
+            <button id="ys-ui-delete-open" class="ys-ui-delete-button" type="button" aria-haspopup="dialog" aria-controls="ys-ui-delete-dialog">Excluir conta</button>
+          </div>
         </div>
       </div>
       <p class="ys-ui-footnote">YAJIX STORE <span aria-hidden="true">·</span> CONFIGURAÇÕES</p>
@@ -173,6 +177,13 @@
   </section>
 
   <footer><span>© <span id="year"></span> YAJIX STORE</span><span>CATÁLOGO PÚBLICO · API</span></footer>
+
+  <dialog id="ys-ui-delete-dialog" class="ys-ui-delete-dialog" aria-labelledby="ys-ui-delete-title" aria-describedby="ys-ui-delete-description ys-ui-delete-unavailable">
+    <h2 id="ys-ui-delete-title">Tem certeza?</h2>
+    <p id="ys-ui-delete-description">Quando este recurso estiver disponível, a exclusão da conta será permanente após 30 dias. Você poderá cancelar o pedido antes do fim desse prazo.</p>
+    <p id="ys-ui-delete-unavailable" class="ys-ui-delete-warning">A exclusão e o cancelamento ainda não estão disponíveis. Nenhum pedido será registrado agora.</p>
+    <button id="ys-ui-delete-close" class="ys-ui-delete-close" type="button" autofocus>Fechar</button>
+  </dialog>
 
   <dialog id="admin-dialog" class="admin-dialog" aria-labelledby="admin-title">
     <div class="dialog-top">
