@@ -8,11 +8,11 @@
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
   <link rel="stylesheet" href="./styles-v5.css">
-  <link rel="stylesheet" href="./yajix-ui.css?v=1">
-  <script type="module" src="./app-v7.js"></script>
+  <link rel="stylesheet" href="./yajix-ui-v2.css">
+  <script type="module" src="./app-v8.js"></script>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar" id="store-header">
     <a class="brand" href="./" aria-label="Yajix Store — início">
       <img src="./yajix-logo.png" alt="" class="brand-logo" width="34" height="34">
       <span>YAJIX <span class="brand-soft">STORE</span></span>
@@ -24,7 +24,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="store-main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> YAJIX STORE</p>
@@ -85,7 +85,7 @@
     </a>
   </nav>
   
-  <section class="ys-ui-profile" id="ys-ui-profile" aria-labelledby="ys-ui-profile-title" tabindex="-1">
+  <section class="ys-ui-profile" id="ys-ui-profile" aria-labelledby="ys-ui-profile-title" tabindex="-1" hidden>
     <div class="ys-ui-profile-shell">
       <header class="ys-ui-profile-head">
         <div>
