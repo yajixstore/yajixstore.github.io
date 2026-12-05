@@ -8,7 +8,7 @@
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
   <link rel="stylesheet" href="./styles-v5.css">
-  <link rel="stylesheet" href="./yajix-ui-v4.css">
+  <link rel="stylesheet" href="./yajix-ui-v5.css">
   <script type="module" src="./app-v9.js"></script>
 </head>
 <body>
@@ -138,11 +138,10 @@
 
   <section class="ys-ui-profile ys-ui-settings-screen" id="ys-ui-settings" aria-label="Configurações" tabindex="-1" hidden>
     <div class="ys-ui-profile-shell">
-      <details class="ys-ui-settings" open>
-        <summary>
+      <div class="ys-ui-settings">
+        <div class="ys-ui-settings-heading">
           <span><span class="ys-ui-kicker">CONTA</span><strong>Configurações</strong></span>
-          <svg class="ys-ui-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-        </summary>
+        </div>
         <div class="ys-ui-settings-body">
           <section class="ys-ui-setting" aria-labelledby="ys-ui-privacy-title">
             <div class="ys-ui-setting-copy">
@@ -168,7 +167,7 @@
             <button id="ys-ui-logout" type="button" class="ys-ui-logout" data-action="logout" disabled>Sair <span aria-hidden="true">→</span></button>
           </div>
         </div>
-      </details>
+      </div>
       <p class="ys-ui-footnote">YAJIX STORE <span aria-hidden="true">·</span> CONFIGURAÇÕES</p>
     </div>
   </section>
