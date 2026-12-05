@@ -7,9 +7,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yajix-store-api-20261204.pages.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://yajix-store-6473d.firebaseapp.com https://accounts.google.com; form-action 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="description" content="Yajix Store — MODs e Ports a um único clique de distância.">
   <title>Yajix Store</title>
-  <link rel="stylesheet" href="./styles-v5.css">
+  <link rel="stylesheet" href="./styles-v6.css">
   <link rel="stylesheet" href="./yajix-ui-v6.css">
-  <script type="module" src="./app-v10.js"></script>
+  <script type="module" src="./app-v11.js"></script>
 </head>
 <body>
   <header class="topbar" id="store-header">
@@ -40,6 +40,15 @@
       <div class="section-heading">
         <div><p class="eyebrow">DOWNLOADS</p><h2 id="mods-title">Mods</h2></div>
         <div class="catalog-actions"><span id="mod-count" class="count-badge" aria-live="polite">CARREGANDO</span></div>
+      </div>
+      <div class="catalog-search">
+        <label for="catalog-search-input">Buscar em MODs</label>
+        <div class="catalog-search-row">
+          <input id="catalog-search-input" type="search" autocomplete="off" placeholder="Nome, categoria ou descrição" aria-controls="mod-list" disabled>
+          <button id="catalog-search-clear" type="button" disabled>Limpar</button>
+        </div>
+        <p id="catalog-search-help" class="catalog-search-help">A busca considera apenas os MODs carregados nesta página.</p>
+        <p id="catalog-search-status" class="catalog-search-status" role="status" aria-live="polite" hidden></p>
       </div>
       <div id="mod-list" class="mod-list" aria-live="polite" aria-busy="true"><p class="loading-card" role="status">Carregando catálogo público…</p></div>
     </section>
