@@ -397,20 +397,25 @@ const profileView = $('#ys-ui-profile');
 const settingsView = $('#ys-ui-settings');
 const storeView = $('#store-main');
 const storeHeader = $('#store-header');
+const forumView = $('#forum');
+const forumLink = document.querySelector('.top-nav a[href="#forum"]');
 const profileLink = document.querySelector('.ys-ui-dock-link[href="#ys-ui-profile"]');
 const settingsLink = document.querySelector('.ys-ui-dock-link[href="#ys-ui-settings"]');
 const storeLink = document.querySelector('.ys-ui-dock-link[href="#mods"]');
 function showCurrentView() {
   const isProfile = location.hash === '#ys-ui-profile';
   const isSettings = location.hash === '#ys-ui-settings';
-  const isStore = !isProfile && !isSettings;
+  const isForum = location.hash === '#forum';
+  const isStore = !isProfile && !isSettings && !isForum;
   if (profileView) profileView.hidden = !isProfile;
   if (settingsView) settingsView.hidden = !isSettings;
+  if (forumView) forumView.hidden = !isForum;
   if (storeView) storeView.hidden = !isStore;
-  if (storeHeader) storeHeader.hidden = !isStore;
+  if (storeHeader) storeHeader.hidden = isProfile || isSettings;
   for (const [link, active] of [[profileLink, isProfile], [settingsLink, isSettings], [storeLink, isStore]]) {
     if (active) link?.setAttribute('aria-current', 'page'); else link?.removeAttribute('aria-current');
   }
+  if (isForum) forumLink?.setAttribute('aria-current', 'page'); else forumLink?.removeAttribute('aria-current');
   if (isProfile || isSettings) displayProfile(currentUser);
 }
 for (const [link, hash, view] of [[profileLink, '#ys-ui-profile', profileView], [settingsLink, '#ys-ui-settings', settingsView], [storeLink, '#mods', null]]) {
@@ -424,6 +429,41 @@ for (const [link, hash, view] of [[profileLink, '#ys-ui-profile', profileView], 
     } else {
       document.querySelector(hash)?.scrollIntoView({ behavior:'smooth', block:'start' });
     }
+  });
+}
+forumLink?.addEventListener('click', (event) => {
+  event.preventDefault();
+  if (location.hash !== '#forum') history.pushState(null, '', '#forum');
+  showCurrentView();
+  window.scrollTo(0, 0);
+  forumView?.focus({ preventScroll:true });
+});
+const forumTabs = Array.from(document.querySelectorAll('[data-forum-tab]'));
+const forumTabPanel = $('#forum-tabpanel');
+const forumUnavailable = $('#forum-unavailable');
+const forumTabNames = { photo:'Fotos', video:'Vídeos', mod:'Mods', port:'Ports' };
+function selectForumTab(tab) {
+  for (const candidate of forumTabs) {
+    const selected = candidate === tab;
+    candidate.setAttribute('aria-selected', String(selected));
+    candidate.tabIndex = selected ? 0 : -1;
+  }
+  const name = forumTabNames[tab?.dataset.forumTab];
+  if (name && forumTabPanel && forumUnavailable) {
+    forumTabPanel.setAttribute('aria-labelledby', tab.id);
+    forumUnavailable.textContent = `Feed de ${name} indisponível: a API atual não oferece um feed público. Nenhum conteúdo foi carregado ou inventado.`;
+  }
+}
+for (const [index, tab] of forumTabs.entries()) {
+  tab.addEventListener('click', () => selectForumTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+    const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+    if (!forward && !backward && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? forumTabs.length - 1 : (index + (forward ? 1 : -1) + forumTabs.length) % forumTabs.length;
+    forumTabs[next]?.focus();
+    selectForumTab(forumTabs[next]);
   });
 }
 window.addEventListener('popstate', showCurrentView);

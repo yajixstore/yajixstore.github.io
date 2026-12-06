@@ -9,6 +9,7 @@
   <title>Yajix Store</title>
   <link rel="stylesheet" href="./styles-v7.css">
   <link rel="stylesheet" href="./yajix-ui-v6.css">
+  <link rel="stylesheet" href="./forum-v1.css">
   <script type="module" src="./app-safe-v1.js"></script>
 </head>
 <body>
@@ -20,7 +21,8 @@
     </a>
     <nav class="top-nav" aria-label="Navegação principal">
       <a href="#mods">MODS</a>
-      <a href="#community">COMUNIDADE</a>
+      <a href="#forum">FÓRUM</a>
+      <a href="#community">PERFIS</a>
       <a class="admin-link" href="#admin">ADMIN <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -67,7 +69,7 @@
 
     <section class="community section-wrap" id="community" aria-labelledby="community-title">
       <div class="community-card">
-        <div><p class="eyebrow">COMUNIDADE</p><h2 id="community-title">Perfis públicos</h2></div>
+        <div><p class="eyebrow">PERFIS</p><h2 id="community-title">Perfis públicos</h2></div>
         <p>Perfis públicos da comunidade.</p>
       </div>
       <div id="profile-list" class="profile-list" aria-live="polite" aria-busy="true"><p class="loading-card" role="status">Carregando perfis públicos…</p></div>
@@ -79,6 +81,26 @@
       </div>
     </section>
   </main>
+
+  <section class="ys-ui-profile forum-page" id="forum" aria-labelledby="forum-title" tabindex="-1" hidden>
+    <div class="ys-ui-profile-shell">
+      <header class="ys-ui-profile-head">
+        <div><p class="ys-ui-kicker">FÓRUM</p><h2 id="forum-title">Fórum</h2></div>
+        <span class="ys-ui-session-state">Feed público indisponível</span>
+      </header>
+      <p class="ys-ui-hint">O Fórum fica separado da Loja. A API atual não oferece um feed público; nenhuma publicação será carregada ou inventada.</p>
+      <div class="forum-tabs" role="tablist" aria-label="Tipos de conteúdo do Fórum">
+        <button id="forum-tab-fotos" type="button" role="tab" aria-selected="true" aria-controls="forum-tabpanel" tabindex="0" data-forum-tab="photo">Fotos</button>
+        <button id="forum-tab-videos" type="button" role="tab" aria-selected="false" aria-controls="forum-tabpanel" tabindex="-1" data-forum-tab="video">Vídeos</button>
+        <button id="forum-tab-mods" type="button" role="tab" aria-selected="false" aria-controls="forum-tabpanel" tabindex="-1" data-forum-tab="mod">Mods</button>
+        <button id="forum-tab-ports" type="button" role="tab" aria-selected="false" aria-controls="forum-tabpanel" tabindex="-1" data-forum-tab="port">Ports</button>
+      </div>
+      <div id="forum-tabpanel" class="forum-panel" role="tabpanel" tabindex="0" aria-labelledby="forum-tab-fotos">
+        <p id="forum-unavailable" role="status" aria-live="polite">Feed de Fotos indisponível: a API atual não oferece um feed público. Nenhum conteúdo foi carregado ou inventado.</p>
+      </div>
+      <a class="forum-back-link" href="#mods">Voltar à Loja</a>
+    </div>
+  </section>
 
   <!-- Yajix Store UI fragment: insira antes de </body>; CSS em arquivo separado. -->
   <nav class="ys-ui-dock" aria-label="Navegação inferior da Yajix Store">
